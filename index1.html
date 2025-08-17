@@ -1,0 +1,46 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Agent Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; }
+    #chatbox { border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: auto; margin-bottom: 10px; }
+    .user { color: blue; margin: 5px 0; }
+    .bot { color: green; margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h2>✈️ Travel Agent Chatbot</h2>
+  <div id="chatbox"></div>
+  <input id="question" type="text" placeholder="Ask about Paris, Goa, Tokyo..." style="width:80%">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    async function sendMessage() {
+      const question = document.getElementById("question").value;
+      if (!question) return;
+
+      // Show user message
+      const chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += `<div class="user"><b>You:</b> ${question}</div>`;
+
+      // Send POST request to FastAPI backend
+      const response = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question })
+      });
+
+      const data = await response.json();
+
+      // Show bot reply
+      chatbox.innerHTML += `<div class="bot"><b>Bot:</b> ${data.reply}</div>`;
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      // Clear input
+      document.getElementById("question").value = "";
+    }
+  </script>
+</body>
+</html> -->

@@ -1,0 +1,122 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Agent Chatbot</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 400px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #chatbox {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .message {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 12px;
+      max-width: 75%;
+      clear: both;
+    }
+    .user {
+      background: #d1e7ff;
+      float: right;
+      text-align: right;
+    }
+    .bot {
+      background: #e9f7ef;
+      float: left;
+    }
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+    .input-area button {
+      padding: 10px 20px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    .input-area button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div id="chatbox"></div>
+    <div class="input-area">
+      <input id="question" type="text" placeholder="Ask about Paris, Goa, Tokyo...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("question");
+      const question = input.value.trim();
+      if (!question) return;
+
+      const chatbox = document.getElementById("chatbox");
+
+      // Show user message
+      chatbox.innerHTML += `<div class="message user">${question}</div>`;
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      // Clear input
+      input.value = "";
+
+      // Add temporary "typing..." indicator
+      const typingIndicator = document.createElement("div");
+      typingIndicator.className = "message bot";
+      typingIndicator.innerText = "Bot is typing...";
+      chatbox.appendChild(typingIndicator);
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await response.json();
+
+        // Remove typing indicator
+        chatbox.removeChild(typingIndicator);
+
+        // Show bot reply
+        chatbox.innerHTML += `<div class="message bot">${data.reply}</div>`;
+        chatbox.scrollTop = chatbox.scrollHeight;
+      } catch (err) {
+        chatbox.removeChild(typingIndicator);
+        chatbox.innerHTML += `<div class="message bot">⚠️ Error: ${err.message}</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
